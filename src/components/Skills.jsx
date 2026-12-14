@@ -1,59 +1,40 @@
 import React from 'react';
-import {
-  SiC,
-  SiCplusplus,
-  SiJavascript,
-  SiHtml5,
-  SiCss,
-  SiPostgresql,
-  SiSqlite,
-  SiGit,
-  SiReact,
-  SiVite,
-  SiNodedotjs,
-  SiBootstrap,
-  SiReactrouter,
-  SiTailwindcss,
-  SiCmake,
-  SiLinux,
-  SiArchlinux,
-  SiGnubash,
-  SiVim,
-  SiMongodb,
-  SiExpress,
-} from 'react-icons/si';
-import { FaGithub, FaUserGraduate } from 'react-icons/fa';
-import { PiFlowArrowBold } from 'react-icons/pi';
-import ReactCountryFlag from 'react-country-flag';
 import { Reveal, HoverLift } from './Reveal';
+import { skillGroups } from '../data/skills.jsx';
 
-const ACCENT_CLASSES = {
-  orange: 'hover:border-orange-400 hover:shadow-[3px_3px_0_0_theme(colors.orange.500)]',
-  amber: 'hover:border-amber-400 hover:shadow-[3px_3px_0_0_theme(colors.amber.500)]',
-  periwinkle: 'hover:border-periwinkle-400 hover:shadow-[3px_3px_0_0_theme(colors.periwinkle.500)]',
-  navy: 'hover:border-navy-400 hover:shadow-[3px_3px_0_0_theme(colors.navy.500)]',
+// Tailwind classes per accent color. Written out in full so Tailwind can detect them.
+const ACCENTS = {
+  orange: {
+    chipHover: 'hover:border-orange-400 hover:shadow-[3px_3px_0_0_theme(colors.orange.500)]',
+    headerBg: 'bg-orange-500',
+    border: 'border-orange-400 dark:border-orange-500',
+  },
+  amber: {
+    chipHover: 'hover:border-amber-400 hover:shadow-[3px_3px_0_0_theme(colors.amber.500)]',
+    headerBg: 'bg-amber-500',
+    border: 'border-amber-400 dark:border-amber-500',
+  },
+  periwinkle: {
+    chipHover: 'hover:border-periwinkle-400 hover:shadow-[3px_3px_0_0_theme(colors.periwinkle.500)]',
+    headerBg: 'bg-periwinkle-500',
+    border: 'border-periwinkle-400 dark:border-periwinkle-500',
+  },
+  navy: {
+    chipHover: 'hover:border-navy-400 hover:shadow-[3px_3px_0_0_theme(colors.navy.500)]',
+    headerBg: 'bg-navy-600',
+    border: 'border-navy-400 dark:border-navy-500',
+  },
 };
 
-const STACK_HEADER_BG = {
-  orange: 'bg-orange-500',
-  amber: 'bg-amber-500',
-  periwinkle: 'bg-periwinkle-500',
-  navy: 'bg-navy-600',
-};
-
-const STACK_BORDER = {
-  orange: 'border-orange-400 dark:border-orange-500',
-  amber: 'border-amber-400 dark:border-amber-500',
-  periwinkle: 'border-periwinkle-400 dark:border-periwinkle-500',
-  navy: 'border-navy-400 dark:border-navy-500',
-};
+// Groups cycle through these accents in order.
+const ACCENT_ORDER = ['orange', 'amber', 'periwinkle', 'navy'];
 
 function SkillChip({ Icon, label, Custom, accent = 'orange' }) {
   const isValidIcon = typeof Icon === 'function';
   return (
     <HoverLift>
       <div className={`flex flex-col items-center gap-1.5 rounded-none px-3 py-3 bg-white dark:bg-zinc-900 border-2 border-stone-200 dark:border-zinc-700
-                      ${ACCENT_CLASSES[accent]} transition-all w-20 cursor-default`}>
+                      ${ACCENTS[accent].chipHover} transition-all w-20 cursor-default`}>
         {isValidIcon ? (
           <Icon className="h-7 w-7 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
         ) : Custom ? (
@@ -72,15 +53,15 @@ function SkillChip({ Icon, label, Custom, accent = 'orange' }) {
 function SkillStack({ label, items, accent }) {
   return (
     <HoverLift>
-      <div className={`flex flex-col border-2 ${STACK_BORDER[accent]} cursor-default`}>
-        <div className={`px-2 py-1 text-[10px] font-black uppercase tracking-widest text-white ${STACK_HEADER_BG[accent]}`}>
+      <div className={`flex flex-col border-2 ${ACCENTS[accent].border} cursor-default`}>
+        <div className={`px-2 py-1 text-[10px] font-black uppercase tracking-widest text-white ${ACCENTS[accent].headerBg}`}>
           {label}
         </div>
         <div className="flex flex-wrap gap-2 p-2 bg-white dark:bg-zinc-900">
           {items.map((it) => (
             <div
               key={it.label}
-              className={`flex flex-col items-center gap-1 rounded-none px-2 py-2 border ${STACK_BORDER[accent]} w-16`}
+              className={`flex flex-col items-center gap-1 rounded-none px-2 py-2 border ${ACCENTS[accent].border} w-16`}
             >
               <it.Icon className="h-5 w-5 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
               <p className="text-[10px] text-zinc-600 dark:text-zinc-300 text-center leading-tight">{it.label}</p>
@@ -113,89 +94,10 @@ function SkillGroup({ category, items, stacks, accent }) {
 }
 
 export default function Skills() {
-  const groups = [
-    {
-      category: 'Lenguajes',
-      items: [
-        { Icon: SiC, label: 'C' },
-        { Icon: SiCplusplus, label: 'C++' },
-        { Icon: SiJavascript, label: 'JavaScript' },
-        { Icon: SiHtml5, label: 'HTML' },
-        { Icon: SiCss, label: 'CSS' },
-        { Icon: PiFlowArrowBold, label: 'PseInt' },
-      ],
-    },
-    {
-      category: 'Frameworks',
-      items: [
-        { Icon: SiCmake, label: 'CMake' },
-        { Icon: SiVite, label: 'Vite' },
-        { Icon: SiBootstrap, label: 'Bootstrap' },
-        { Icon: SiReactrouter, label: 'React Router' },
-        { Icon: SiTailwindcss, label: 'Tailwind' },
-      ],
-      stacks: [
-        {
-          label: 'MERN',
-          accent: 'navy',
-          items: [
-            { Icon: SiMongodb, label: 'MongoDB' },
-            { Icon: SiExpress, label: 'Express' },
-            { Icon: SiReact, label: 'React' },
-            { Icon: SiNodedotjs, label: 'Node.js' },
-          ],
-        },
-      ],
-    },
-    {
-      category: 'Bases de Datos',
-      items: [
-        { Icon: SiPostgresql, label: 'PostgreSQL' },
-        { Icon: SiSqlite, label: 'SQLite' },
-        { Icon: SiMongodb, label: 'MongoDB' },
-      ],
-    },
-    {
-      category: 'GNU / Linux',
-      items: [
-        { Icon: SiLinux, label: 'GNU/Linux' },
-        { Icon: SiArchlinux, label: 'Arch' },
-        { Icon: SiGnubash, label: 'Bash' },
-      ],
-    },
-    {
-      category: 'Herramientas',
-      items: [
-        { Icon: SiGit, label: 'Git' },
-        { Icon: FaGithub, label: 'GitHub' },
-        { Icon: SiVim, label: 'Vim' },
-      ],
-    },
-    {
-      category: 'Otros',
-      items: [
-        { Icon: FaUserGraduate, label: 'Téc. Informático' },
-        {
-          Custom: (
-            <ReactCountryFlag
-              countryCode="GB"
-              svg
-              style={{ width: '1.75rem', height: '1.75rem', borderRadius: '0' }}
-              title="Bilingüe Inglés"
-            />
-          ),
-          label: 'Bilingüe Inglés',
-        },
-      ],
-    },
-  ];
-
-  const accents = ['orange', 'amber', 'periwinkle', 'navy'];
-
   return (
     <div>
-      {groups.map((g, i) => (
-        <SkillGroup key={g.category} category={g.category} items={g.items} stacks={g.stacks} accent={accents[i % accents.length]} />
+      {skillGroups.map((g, i) => (
+        <SkillGroup key={g.category} {...g} accent={ACCENT_ORDER[i % ACCENT_ORDER.length]} />
       ))}
     </div>
   );

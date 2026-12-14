@@ -1,45 +1,34 @@
 import React from 'react';
-import { Mail, Github, Linkedin, Instagram, MessageCircle } from 'lucide-react';
 import { Reveal } from './Reveal';
+import PageHeader from './PageHeader.jsx';
+import { EMAIL, socials } from '../data/socials.js';
 
-const socials = [
-  {
-    href: 'mailto:fedebarriosd@proton.me',
-    Icon: Mail,
-    label: 'Email',
-  },
-  {
-    href: 'https://wa.me/595981598367?text=Hola%20Fede%2C%20vi%20tu%20portfolio%20y%20quiero%20contactarte',
-    Icon: MessageCircle,
-    label: 'WhatsApp',
-  },
-  {
-    href: 'https://github.com/Fedebarriosd',
-    Icon: Github,
-    label: 'GitHub',
-  },
-  {
-    href: 'https://www.linkedin.com/in/federico-barrios-3ab481416',
-    Icon: Linkedin,
-    label: 'LinkedIn',
-  },
-  {
-    href: 'https://www.instagram.com/fedebarriosd',
-    Icon: Instagram,
-    label: 'Instagram',
-  },
-];
+const FIELD_CLASS = `rounded-none border-2 border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5
+  text-zinc-900 dark:text-stone-50 placeholder:text-zinc-400 ring-accent transition-colors
+  hover:border-stone-300 dark:hover:border-zinc-600 focus:border-orange-400`;
+
+// A labelled <input> (default) or <textarea> (as="textarea"); all fields are required.
+function FormField({ label, name, as = 'input', type = 'text', placeholder }) {
+  const field =
+    as === 'textarea' ? (
+      <textarea name={name} rows={5} required placeholder={placeholder} className={`${FIELD_CLASS} resize-none`} />
+    ) : (
+      <input type={type} name={name} required placeholder={placeholder} className={FIELD_CLASS} />
+    );
+
+  return (
+    <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200">
+      {label}
+      {field}
+    </label>
+  );
+}
 
 export default function Contact() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       {/* Page header */}
-      <Reveal>
-        <div className="flex items-baseline gap-4 mb-12">
-          <span className="eyebrow-bracket text-orange-500 font-bold text-sm uppercase tracking-widest">05</span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight">Hablemos</h1>
-        </div>
-      </Reveal>
+      <PageHeader number="05" title="Hablemos" accent="text-orange-500" />
 
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
         {/* Left: info */}
@@ -50,10 +39,10 @@ export default function Contact() {
           </p>
 
           <a
-            href="mailto:fedebarriosd@proton.me"
+            href={`mailto:${EMAIL}`}
             className="mt-8 block text-xl font-bold text-zinc-900 dark:text-stone-50 hover:text-orange-500 dark:hover:text-orange-400 transition-colors break-all"
           >
-            fedebarriosd@proton.me
+            {EMAIL}
           </a>
 
           <div className="mt-8">
@@ -91,44 +80,9 @@ export default function Contact() {
               value={`${window.location.origin}/gracias`}
             />
 
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200">
-              Tu nombre
-              <input
-                type="text"
-                name="name"
-                required
-                placeholder="Federico Barrios"
-                className="rounded-none border-2 border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-zinc-900 dark:text-stone-50
-                           placeholder:text-zinc-400 ring-accent transition-colors
-                           hover:border-stone-300 dark:hover:border-zinc-600 focus:border-orange-400"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200">
-              Tu correo
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="tu@email.com"
-                className="rounded-none border-2 border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-zinc-900 dark:text-stone-50
-                           placeholder:text-zinc-400 ring-accent transition-colors
-                           hover:border-stone-300 dark:hover:border-zinc-600 focus:border-orange-400"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200">
-              Mensaje
-              <textarea
-                name="message"
-                rows={5}
-                required
-                placeholder="Hola Fede, quería consultarte sobre..."
-                className="rounded-none border-2 border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-zinc-900 dark:text-stone-50
-                           placeholder:text-zinc-400 ring-accent transition-colors resize-none
-                           hover:border-stone-300 dark:hover:border-zinc-600 focus:border-orange-400"
-              />
-            </label>
+            <FormField label="Tu nombre" name="name" placeholder="Federico Barrios" />
+            <FormField label="Tu correo" name="email" type="email" placeholder="tu@email.com" />
+            <FormField label="Mensaje" name="message" as="textarea" placeholder="Hola Fede, quería consultarte sobre..." />
 
             <button type="submit" className="btn-primary justify-center mt-1">
               Enviar

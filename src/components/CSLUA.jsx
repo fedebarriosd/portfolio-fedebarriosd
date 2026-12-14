@@ -2,6 +2,7 @@ import React from 'react';
 import { Users, Terminal, BookOpen, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from './Reveal.jsx';
+import PageHeader from './PageHeader.jsx';
 
 const pilares = [
   {
@@ -28,12 +29,7 @@ export default function CSLUA() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       {/* Page header */}
-      <Reveal>
-        <div className="flex items-baseline gap-4 mb-6">
-          <span className="eyebrow-bracket text-navy-600 dark:text-periwinkle-400 font-bold text-sm uppercase tracking-widest">03</span>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight">CSLUA</h1>
-        </div>
-      </Reveal>
+      <PageHeader number="03" title="CSLUA" accent="text-navy-600 dark:text-periwinkle-400" className="mb-6" />
 
       <Reveal delay={0.05}>
         <div className="inline-flex items-center gap-2 mb-10 px-3 py-1.5 rounded-none border-2 border-navy-500 dark:border-periwinkle-400 bg-navy-50 dark:bg-navy-950">

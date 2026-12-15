@@ -1,4 +1,5 @@
-import { Mail, Github, Linkedin, Instagram, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 
 export const EMAIL = 'fedebarriosd@proton.me';
 
@@ -10,7 +11,7 @@ export const socials = [
     Icon: MessageCircle,
     label: 'WhatsApp',
   },
-  { href: 'https://github.com/Fedebarriosd', Icon: Github, label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/federico-barrios-3ab481416', Icon: Linkedin, label: 'LinkedIn' },
-  { href: 'https://www.instagram.com/fedebarriosd', Icon: Instagram, label: 'Instagram' },
+  { href: 'https://github.com/Fedebarriosd', Icon: FaGithub, label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/federico-barrios-3ab481416', Icon: FaLinkedin, label: 'LinkedIn' },
+  { href: 'https://www.instagram.com/fedebarriosd', Icon: FaInstagram, label: 'Instagram' },
 ];

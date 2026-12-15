@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { Github } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import Navbar from './components/Navbar.jsx';
 import TopProgress from './components/TopProgress.jsx';
 import Cursor from './components/Cursor.jsx';
@@ -28,7 +28,7 @@ export default function Layout() {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500 hover:text-orange-500 dark:hover:text-orange-400 transition-colors"
           >
-            <Github size={15} /> Código fuente
+            <FaGithub size={15} /> Código fuente
           </a>
         </div>
       </footer>

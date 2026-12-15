@@ -103,3 +103,8 @@ export const skillGroups = [
     ],
   },
 ];
+
+// Stacks by label (e.g. 'MERN'), so other pages can show the same box as the Skills page.
+export const stacksByLabel = Object.fromEntries(
+  skillGroups.flatMap((g) => g.stacks ?? []).map((s) => [s.label, s]),
+);

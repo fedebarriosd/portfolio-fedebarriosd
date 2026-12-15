@@ -4,11 +4,16 @@ import { motion } from 'framer-motion';
 import { Reveal } from './Reveal';
 import { ExternalLink } from 'lucide-react';
 import PageHeader from './PageHeader.jsx';
+import StackTag from './StackTag';
 import { categories } from '../data/projects.js';
+import { stacksByLabel } from '../data/skills.jsx';
 
-// "C · Raylib · CMake" -> three small tags
+// "C · Raylib · CMake" -> three small tags.
+// A tag naming a stack from the Skills page (e.g. "MERN") becomes a StackTag that reveals that stack on hover.
 function TechTags({ tech }) {
-  return tech.split(' · ').map((t) => (
+  return tech.split(' · ').map((t) => stacksByLabel[t] ? (
+    <StackTag key={t} stack={stacksByLabel[t]} />
+  ) : (
     <span
       key={t}
       className="text-xs px-2 py-0.5 rounded-none bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700"
@@ -22,7 +27,7 @@ function ProjectCard({ p, i, onOpenImage }) {
   if (p.img) {
     return (
       <motion.article
-        className="bg-white dark:bg-zinc-900 card-retro-amber overflow-hidden flex flex-col
+        className="bg-white dark:bg-zinc-900 card-retro-amber flex flex-col
           hover:border-amber-400 dark:hover:border-amber-500 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_theme(colors.amber.500)] transition-all duration-200"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
